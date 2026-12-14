@@ -1,5 +1,5 @@
 {% set name = "pyopengl-accelerate" %}
-{% set version = "3.1.10" %}
+{% set version = "4.0.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,11 +7,11 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
-  sha256: 82751c83f0a6f732b8b5923990edc2441d38176a98756b1718e8d6c4379f5a71
+  sha256: 43e3801aaeea766fa8edf2d0d64d581cbbdcdac73161c39902a7bf13dd0ed4a0
 
 build:
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 4
+  number: 0
 
 requirements:
   build:
@@ -52,7 +52,7 @@ test:
     - OpenGL_accelerate.errorchecker
     - OpenGL_accelerate.nones_formathandler
   commands:
-   - pytest tests  # [not linux]
+    - pytest tests # [not linux]
 
 about:
   home: http://pyopengl.sourceforge.net
